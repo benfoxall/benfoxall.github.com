@@ -171,6 +171,62 @@ var lfm_api = (function(){
 })();
 
 
+// ListenBrainz doesn't have weekly charts so we have to 
+// do the counts manually
+var lb_api = (function(){
+
+	var WEEK = 7 * 24 * 60 * 60;
+	var MAX_COUNT = 1000;
+
+	return {
+		chart: function(user){
+			return listens(user, {count: 1}).pipe(function(p){
+				if(!p.oldest_listen_ts){
+					return [];
+				}
+				var chart = [];
+				var to = Math.ceil(p.latest_listen_ts / WEEK) * WEEK;
+				for(; to > p.oldest_listen_ts; to -= WEEK){
+					chart.push({from: to - WEEK, to: to});
+				}
+				return chart;
+			});
+		},
+
+		artists: function(user, from, to){
+			var artists = {};
+
+			function page(max_ts){
+				// min_ts & max_ts can't be combined, hence using one and filtering the rest here
+				return listens(user, {max_ts: max_ts, count: MAX_COUNT}).pipe(function(p){
+					var inWeek = _(p.listens).filter(function(l){
+						return l.listened_at >= from;
+					});
+
+					_(inWeek).each(function(l){
+						var a = l.track_metadata.artist_name;
+						artists[a] = (artists[a] || 0) + 1;
+					});
+
+					var more = p.listens.length === MAX_COUNT && inWeek.length === p.listens.length;
+					return more ? page(_.last(p.listens).listened_at) : artists;
+				});
+			}
+
+			return page(to);
+		}
+	};
+
+	function listens(user, params){
+		var endpoint = 'https://api.listenbrainz.org/1/user/' + encodeURIComponent(user) + '/listens';
+		return $.getJSON(endpoint, params).pipe(function(json){
+			return json.payload;
+		});
+	}
+
+})();
+
+
 
 
 
@@ -328,7 +384,7 @@ $.fn.timestamp = function(chartdata,username){
 		}
 		
 		$this.attr('class','requesting');
-		lfm_api.artists(username, chartdata.from, chartdata.to).done(function(data){
+		lb_api.artists(username, chartdata.from, chartdata.to).done(function(data){
 			$this.data('artists', data);
 			
 			//trigger render events
@@ -380,7 +436,7 @@ $.fn.timestamp = function(chartdata,username){
 var fetch = function(user){
 	
 	//get the list of weekly charts
-	return lfm_api.chart(user).done(function(chart){
+	return lb_api.chart(user).done(function(chart){
 		
 		
 		$('#times').empty();
