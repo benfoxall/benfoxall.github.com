@@ -19,8 +19,8 @@ body, .posts li {
 
 body { margin: 0; padding: 1.25rem; }
 h1, h2, h3, h4, p, ul, ol, pre, figure, blockquote { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
-h1, h2, h3, header, .posts, footer, time, code, pre { font-family: "IBM Plex Mono", monospace; }
-time, small, code, pre, figcaption, footer { font-size: .889rem; }
+h1, h2, h3, header, .posts, time, code, pre { font-family: "IBM Plex Mono", monospace; }
+time, small, code, pre, figcaption { font-size: .889rem; }
 small, code { font-weight: 400; line-height: 0; }
 h4, strong { font-weight: 600; }
 img, video, canvas, iframe { max-width: 100%; }
@@ -29,11 +29,11 @@ img, video { height: auto; border-radius: 6px; }
 a { color: inherit; text-decoration: none; }
 
 /* links fill with colour from the left, and empty to the right */
-.posts a, footer a, article a:not(:has(img, canvas)) {
+.posts a, article a:not(:has(img, canvas)) {
   background: linear-gradient(var(--accent) 0 0) 100% / 0 100% no-repeat;
   transition: background-size .35s var(--marker), color .25s;
 }
-.posts li:hover a, .posts a:focus-visible, footer a:is(:hover, :focus-visible),
+.posts li:hover a, .posts a:focus-visible,
 article a:not(:has(img, canvas)):is(:hover, :focus-visible) {
   background-position: 0;
   background-size: 100% 100%;
@@ -57,7 +57,24 @@ body > h1, header a { font-size: 1.2rem; letter-spacing: -.03em; }
 }
 .posts a { margin: 0 -.2em; padding: 0 .2em; font-size: 1.2rem; letter-spacing: -.03em; }
 .posts a::after { content: ""; position: absolute; inset: 0; }
-footer { --accent: var(--ink); display: flex; flex-wrap: wrap; column-gap: 1.5em; margin-top: 2rlh; }
+
+/* social icons are ink coloured, with their own colours on hover */
+footer { display: flex; flex-wrap: wrap; margin: 2rlh -.25rlh 0; }
+footer a { padding: .25rlh; }
+footer img {
+  display: block;
+  width: 1rlh;
+  height: 1rlh;
+  border-radius: 0;
+  opacity: .7;
+  filter: grayscale(1) brightness(.53) contrast(20) invert(var(--invert, 0));
+  transition: .35s var(--marker);
+}
+footer a:is(:hover, :focus-visible) img {
+  opacity: 1;
+  filter: grayscale(0) brightness(1) contrast(1) invert(0);
+  scale: 1.15;
+}
 
 /* pages */
 header {
@@ -100,8 +117,12 @@ pre code { display: block; line-height: 1rlh; }
   header h1 { max-width: calc(100% - 7rem); font-size: 3.333rem; line-height: 2.5rlh; }
 }
 
+@media (prefers-color-scheme: dark) {
+  footer { --invert: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  a { transition: none !important; }
+  a, footer img { transition: none !important; }
 }
 
 /* speaking */
