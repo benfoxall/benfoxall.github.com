@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=Edge;chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="google-site-verification" content="f60qjofF2MLmAb6lyrrD8VUrgj4UM1S5jjA7BJgJYW4" />
-	<meta name="theme-color" content="#C3CCC2">
 	<meta name="description" content="{% if description %}{{ description }}{% else %}Some stuff by Ben Foxall{% endif %}">
 	<title>{% if title %}{{ title }} &mdash; {% endif %}BenjaminBenBen</title>
 	<link href="/atom.xml" type="application/atom+xml" rel="alternate" title="Benjaminbenben Posts">
 	<link rel="stylesheet" href="/style/next.css">
-	<link rel="stylesheet" href="/style/prism.css">
 	<link rel="shortcut icon" href="/favicon.ico" />
 
 	{% if image %}
@@ -23,7 +20,7 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 	<link href="https://twitter.com/benjaminbenben" rel="me">
 	<link href="https://github.com/benfoxall" rel="me">
@@ -31,8 +28,6 @@
 
 	<meta name="author" content="Ben Foxall">
 	
-	<!-- mini-modernizr -->
-	<script type="text/javascript">document.getElementsByTagName('html')[0].className = 'js';</script>
 	<script defer data-domain="benjaminbenben.com" src="https://plausible.io/js/script.js"></script>
 
 	<script type=speculationrules>
@@ -46,10 +41,11 @@
   }
 </script>
 </head>
-<body>
+<body{% for post in collections.posts | reverse %}{% if post.url == page.url %} style="--age: {{ (100 * loop.index0 / (loop.length - 1)) | round(1) }}%"{% endif %}{% endfor %}>
 	{{ content | safe }}
 
+	{% if 'data-cr=' in content %}
 	<script data-main="/js/main" src="/js/require.js"></script>
-	
+	{% endif %}
 </body>
 </html>
