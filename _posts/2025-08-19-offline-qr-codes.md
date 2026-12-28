@@ -81,7 +81,7 @@ One area for improvement is disposing of the socket; currently you have to close
 - [Chat](https://remotehack.space/QR-TX/?demo=chat) - Send multiple messages between devices. [Panda] and I built this at [remote hack], it was a lot of fun and slightly mind-bending when we were lining up our phones remotely over a discord room.
 - [Signalling](https://remotehack.space/QR-TX/?demo=signal) - Negotiates a peer-to-peer webrtc video link between devices.
 
-<figure style="max-width: 50%; margin-left: 25%; text-align:center; display: flex; flex-direction: column">
+<figure>
   <video src="/img/qr-sock-hello.mp4" muted autoplay loop controls></video>
   <figcaption>[Chatting](https://remotehack.space/QR-TX/?demo=chat) between my desktop &amp; phone</figcaption>
 </figure>

@@ -2,57 +2,22 @@
 layout: default.njk
 ---
 
-<h1 class="title"><a href="/">/</a>BenjaminBenBen</h1>
+<h1>BenjaminBenBen</h1>
 
 <ul class="posts">
   {% for post in collections.posts | reverse %}
-  <li>
-    <a href="{{ post.url }}"> {{ post.data.title }} </a>
-    <time class="date" datetime="{{post.date | date_to_xmlschema }}">
-      {{ post.date | date }}
-    </time>
+  <li style="--age: {{ (100 * loop.index0 / (loop.length - 1)) | round(1) }}%">
+    <a href="{{ post.url }}">{{ post.data.title }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date }}</time>
   </li>
   {% endfor %}
 </ul>
 
-<hr />
 <footer>
-  <ul class="social">
-    <li>
-      <a href="https://bsky.app/profile/benfoxall.bsky.social" rel="me">
-        <img src="/img/icon/bluesky.svg" alt="bluesky icon" />
-        <span>@benfoxall.bsky.social</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://twitter.com/benjaminbenben" rel="me">
-        <img src="/img/icon/twitter.svg" alt="twitter icon" />
-        <span>@benjaminbenben</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://github.com/benfoxall/" rel="me">
-        <img src="/img/icon/github.svg" alt="github icon" />
-        <span>github/benfoxall</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://www.facebook.com/benfoxall/" rel="me">
-        <img src="/img/icon/facebook.svg" alt="facebook icon" />
-        <span>facebook/benfoxall</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://www.instagram.com/benfoxall/" rel="me">
-        <img src="/img/icon/instagram.svg" alt="instagram icon" />
-        <span>instagram/benfoxall</span>
-      </a>
-    </li>
-    <li>
-      <a href="/atom.xml" rel="me">
-        <img src="/img/icon/rss.svg" alt="RSS Icon" />
-        <span>Atom posts feed</span>
-      </a>
-    </li>
-  </ul>
+  <a href="https://bsky.app/profile/benfoxall.bsky.social" rel="me" title="Bluesky"><img src="/img/icon/bluesky.svg" alt="Bluesky"></a>
+  <a href="https://twitter.com/benjaminbenben" rel="me" title="Twitter"><img src="/img/icon/twitter.svg" alt="Twitter"></a>
+  <a href="https://github.com/benfoxall/" rel="me" title="GitHub"><img src="/img/icon/github.svg" alt="GitHub"></a>
+  <a href="https://www.facebook.com/benfoxall/" rel="me" title="Facebook"><img src="/img/icon/facebook.svg" alt="Facebook"></a>
+  <a href="https://www.instagram.com/benfoxall/" rel="me" title="Instagram"><img src="/img/icon/instagram.svg" alt="Instagram"></a>
+  <a href="/atom.xml" rel="me" title="RSS"><img src="/img/icon/rss.svg" alt="RSS"></a>
 </footer>

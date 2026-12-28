@@ -7,22 +7,20 @@ import { evaluate } from "@mdx-js/mdx";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as runtime from "react/jsx-runtime";
 
+// _data/events.yml has UK dates (D/M/YYYY)
+function parseDate(date) {
+  if (date instanceof Date) return date;
+  const [day, month, year] = date.split('/');
+  return new Date(year, month - 1, day);
+}
+
 export default function (eleventyConfig) {
 
-
-  // :robot: I can't be bothered fixing this properly at the moment
-  // Add date filter for events that handles UK date format (DD/MM/YYYY)
-  eleventyConfig.addFilter("date", function (date, format) {
+  // "25/6/2025" -> "jun 2025" (also takes the Date objects that posts have)
+  eleventyConfig.addFilter("date", function (date) {
     if (!date) return '';
-    // Handle UK date format (DD/MM/YYYY)
-    let d;
-    if (typeof date === 'string' && date.match(/^\d{1,2}\/\d{1,2}\/\d{4}$/)) {
-      const [day, month, year] = date.split('/').map(n => parseInt(n, 10));
-      d = new Date(year, month - 1, day); // month is 0-based in Date constructor
-    } else {
-      d = new Date(date);
-    }
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const d = parseDate(date);
     return `${months[d.getMonth()]} ${d.getFullYear()}`;
   });
 
@@ -127,7 +125,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("events", function (collectionApi) {
     const events = collectionApi.getAll()[0].data.events || [];
     return events.sort((a, b) => {
-      return new Date(b.date) - new Date(a.date); // Sort in reverse chronological order
+      return parseDate(b.date) - parseDate(a.date); // Sort in reverse chronological order
     });
   });
 
