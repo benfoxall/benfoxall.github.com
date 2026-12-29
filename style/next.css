@@ -121,6 +121,18 @@ pre code { display: block; line-height: 1rlh; }
   footer { --invert: 1; }
 }
 
+/* between pages, a post's row in the list becomes its title. The names that
+   pair them up are set in the templates */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+body > h1, header a { view-transition-name: site; }
+::view-transition-group(*) { animation-duration: .3s; animation-timing-function: var(--marker); }
+/* everything that isn't paired up leaves first, then the new page arrives */
+::view-transition { background: var(--paper); }
+::view-transition-old(root), ::view-transition-old(*):only-child { animation-duration: .1s; }
+::view-transition-new(root), ::view-transition-new(*):only-child { animation-duration: .2s; animation-delay: .1s; }
+
 @media (prefers-reduced-motion: reduce) {
   a, footer img { transition: none !important; }
 }

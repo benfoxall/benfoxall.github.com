@@ -7,7 +7,7 @@ layout: default.njk
 <ul class="posts">
   {% for post in collections.posts | reverse %}
   <li style="--age: {{ (100 * loop.index0 / (loop.length - 1)) | round(1) }}%">
-    <a href="{{ post.url }}">{{ post.data.title }}</a>
+    <a href="{{ post.url }}" style="view-transition-name: post-{{ post.fileSlug | slugify }}">{{ post.data.title }}</a>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date }}</time>
   </li>
   {% endfor %}
