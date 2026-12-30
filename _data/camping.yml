@@ -1,0 +1,107 @@
+# Photos and clips for "Camping every month", in the order they appear.
+# Files live in /img/camping. `map` slides are in /_includes/camping, `later` marks a gap.
+
+jan:
+  - {src: "album-014.jpg", w: 904, h: 1200, alt: "Tent and motorbike lit up by a torch, with mist above"}
+  - {src: "album-024.jpg", w: 904, h: 1200, alt: "Morning: tent, bike and a stove at the side of a wet track"}
+
+feb:
+  - {src: "album-027.jpg", w: 904, h: 1200, alt: "Bike and tent in the dark, with torches between the trees"}
+  - {src: "album-036.jpg", w: 904, h: 1200, alt: "The same pitch in the morning sun"}
+  - {src: "album-037.jpg", w: 904, h: 1200, alt: "The bike parked beside a lake"}
+
+mar:
+  - {src: "album-083.jpg", w: 904, h: 1200, alt: "The tent hidden in the marram grass"}
+  - {video: "album-058.mp4", src: "album-058.jpg", w: 600, h: 800, alt: "Light trails over the dunes"}
+  - {src: "album-065.jpg", w: 904, h: 1200, alt: "Sunrise through the tent door"}
+  - {src: "album-072.jpg", w: 904, h: 1200, alt: "Low sun over the beach at low tide"}
+  - {src: "album-086.jpg", w: 1000, h: 753, alt: "Looking along the beach from the dunes"}
+
+apr:
+  - {src: "album-100.jpg", w: 904, h: 1200, alt: "A pale tent with fairy lights, in front of fir trees"}
+  - {src: "album-104.jpg", w: 904, h: 1200, alt: "Onions in a pan over the fire pit"}
+  - {src: "album-121.jpg", w: 904, h: 1200, alt: "Steak and potatoes in a yellow bowl"}
+  - {src: "album-133.jpg", w: 904, h: 1200, alt: "Eggs frying on the camp stove"}
+  - {src: "album-138.jpg", w: 904, h: 1200, alt: "Eggs and guacamole"}
+  - {video: "album-143.mp4", src: "album-143.jpg", w: 600, h: 1066, alt: "Curry bubbling in the pot"}
+  - {src: "album-145.jpg", w: 904, h: 1200, alt: "A bowl of curry and rice"}
+
+may:
+  - {video: "album-153.mp4", src: "album-153.jpg", w: 600, h: 800, alt: "Light trails over the tent and bicycle"}
+  - {src: "album-157.jpg", w: 904, h: 1200, alt: "Waking up to a view of the beach"}
+  - {video: "album-165.mp4", src: "album-165.jpg", w: 600, h: 800, alt: "Coffee with the sun coming up over the sea"}
+  - {map: "may-ride"}
+
+jun:
+  - {video: "album-167.mp4", src: "album-167.jpg", w: 600, h: 1066, alt: "The van from above, on the Beara coast"}
+  - {map: "june-trip"}
+  - {src: "steps-004.jpg", w: 904, h: 1200, alt: "Strawberries on the dashboard"}
+  - {src: "album-166.jpg", w: 904, h: 1200, alt: "The view out of the back of the van, over a harbour"}
+  - {src: "steps-011.jpg", w: 904, h: 1200, alt: "A gull on the quay"}
+  - {src: "steps-014.jpg", w: 904, h: 1200, alt: "The top of Fastnet lighthouse"}
+  - {src: "steps-017.jpg", w: 1000, h: 753, alt: "The viewing platform at Mizen Head"}
+  - {src: "steps-021.jpg", w: 904, h: 1200, alt: "Cooking on the rocks at Sheepshead"}
+  - {src: "steps-023.jpg", w: 904, h: 1200, alt: "A rock with a painted arrow to the lighthouse"}
+  - {src: "june-pancakes.jpg", w: 900, h: 1200, alt: "Making pancakes on the rocks, with Sheepshead lighthouse behind"}
+  - {src: "steps-032.jpg", w: 675, h: 1200, alt: "The Dursey Island cable car"}
+  - {src: "steps-034.jpg", w: 904, h: 1200, alt: "A sheep and a foxglove on Dursey"}
+  - {src: "album-168.jpg", w: 904, h: 1200, alt: "The van parked by the sea at Silver Sands"}
+  - {src: "june-beach.jpg", w: 900, h: 1200, alt: "Mid-jump on the beach, about to throw a clump of sand at the sea"}
+
+jul:
+  - {src: "album-172.jpg", w: 904, h: 1200, alt: "First night, in the trees"}
+  - {map: "wicklow-way"}
+  - {src: "steps-047.jpg", w: 904, h: 1200, alt: "Morning light through the tent"}
+  - {src: "steps-050.jpg", w: 904, h: 1200, alt: "A boardwalk through the forest"}
+  - {src: "steps-051.jpg", w: 904, h: 1200, alt: "Looking down on a lake from the trail"}
+  - {src: "album-183.jpg", w: 904, h: 1200, alt: "Evening sun over the tent, wedged between boulders at Ravens Rock"}
+  - {src: "steps-054.jpg", w: 904, h: 1200, alt: "Dinner: a pan balanced on a stove"}
+  - {src: "steps-055.jpg", w: 904, h: 1200, alt: "The cairn on Fairy Hill"}
+
+jul2:
+  - {src: "album-187.jpg", w: 904, h: 1200, alt: "The tent in a field of other tents"}
+  - {src: "album-185.jpg", w: 904, h: 1200, alt: "Lying in front of the tent in the sun"}
+
+aug:
+  - {src: "album-203.jpg", w: 904, h: 1200, alt: "The tent and bike at Covaleda"}
+  - {map: "august-trip"}
+  - {src: "steps-066.jpg", w: 904, h: 1200, alt: "Motorbikes strapped down on the car deck"}
+  - {src: "album-188.jpg", w: 904, h: 1200, alt: "Pitched under a streetlight"}
+  - {src: "album-197.jpg", w: 904, h: 1200, alt: "The tent under oak trees near Ainsa"}
+  - {src: "steps-084.jpg", w: 904, h: 1200, alt: "Storm clouds lit up at sunset"}
+  - {src: "steps-085.jpg", w: 675, h: 1200, alt: "Ainsa from the air"}
+  - {src: "steps-088.jpg", w: 904, h: 1200, alt: "A hammock at Basecamps Cerdanya"}
+  - {src: "steps-093.jpg", w: 904, h: 1200, alt: "The bike above the clouds"}
+  - {src: "steps-102.jpg", w: 904, h: 1200, alt: "Tossa de Mar"}
+  - {src: "steps-108.jpg", w: 904, h: 1200, alt: "The bike below the cliffs at Amaya"}
+  - {src: "steps-111.jpg", w: 904, h: 1200, alt: "The moon taking a bite out of the sun"}
+  - {video: "eclipse.mp4", src: "eclipse.jpg", w: 720, h: 1280, scrub: true, link: "https://www.strava.com/activities/19722040913", alt: "Sitting on a cliff edge as the sky goes dark and light again"}
+  - {src: "steps-112.jpg", w: 904, h: 1200, alt: "Totality"}
+  - {src: "steps-116.jpg", w: 904, h: 1200, alt: "Sunset afterwards, with people on the ridge"}
+
+sep:
+  - {video: "album-222.mp4", src: "album-222.jpg", w: 600, h: 800, alt: "Torchlight moving around the tent"}
+  - {src: "album-214.jpg", w: 904, h: 1200, alt: "Potatoes frying inside a makeshift windbreak"}
+  - {src: "album-224.jpg", w: 904, h: 1200, alt: "Steak, by headtorch"}
+  - {src: "album-228.jpg", w: 904, h: 1200, alt: "Sheep behind the tent"}
+  - {src: "album-231.jpg", w: 904, h: 1200, alt: "The tent below a crag"}
+
+oct:
+  - {src: "album-237.jpg", w: 904, h: 1200, alt: "The tent and bike in long dune grass at night"}
+  - {src: "album-240.jpg", w: 904, h: 1200, alt: "The tent by torchlight"}
+  - {src: "album-243.jpg", w: 904, h: 1200, alt: "Morning on the dunes"}
+
+nov:
+  - {src: "album-260.jpg", w: 904, h: 1200, alt: "The tent, seen from the dining room"}
+  - {src: "album-258.jpg", w: 904, h: 1200, alt: "The view from bed: the back door"}
+
+dec:
+  - {src: "album-317.jpg", w: 1000, h: 753, alt: "The tent at dawn"}
+  - {src: "album-263.jpg", w: 904, h: 1200, alt: "A small black pony near the start"}
+  - {map: "dublin-mountains"}
+  - {src: "album-266.jpg", w: 904, h: 1200, alt: "Stove on a mossy forest floor"}
+  - {src: "album-271.jpg", w: 904, h: 1200, alt: "Soup and a sandwich"}
+  - {src: "album-287.jpg", w: 904, h: 1200, alt: "The stove flaring up outside the tent"}
+  - {video: "album-302.mp4", src: "album-302.jpg", w: 600, h: 1066, alt: "Cooking potatoes and raclette by headtorch"}
+  - {src: "album-305.jpg", w: 904, h: 1200, alt: "Raclette by headtorch"}
+  - {src: "album-313.jpg", w: 904, h: 1200, alt: "First light the next morning"}

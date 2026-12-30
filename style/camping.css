@@ -1,0 +1,279 @@
+/* Camping every month. Colours, type and the 1rlh rhythm come from next.css */
+article {
+  --land: light-dark(#eeece4, #3a3a38);
+  --water: light-dark(#c4d9e2, #1f2d36);
+  --wood: light-dark(#d3dfc6, #35442f);
+  --pad: 1.25rem; /* same as body */
+}
+
+@media (min-width: 48em) {
+  article { --pad: 3.556rem; }
+}
+
+article h2 { scroll-margin-top: 1rlh; }
+
+/* the twelve pitches at the top */
+article > .camp-year {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 0;
+  list-style: none;
+}
+
+.camp-year img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* one carousel per month: photos, clips, maps, all the same height */
+article > .camp-strip {
+  --h: min(18rlh, 105vw);
+  position: relative;
+  max-width: none;
+  margin-inline: calc(-1 * var(--pad));
+}
+
+article > p + .camp-strip { margin-top: .5rlh; }
+
+.camp-strip ul {
+  display: flex;
+  gap: .5rem;
+  padding: 0 var(--pad);
+  scroll-padding-inline: var(--pad);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.camp-strip li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.camp-strip li > img,
+.camp-clip video {
+  height: var(--h);
+  width: auto;
+  max-width: none;
+  background: var(--land);
+}
+
+article button {
+  font: inherit;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  background: #1c1c1ccc;
+}
+
+article button:hover {
+  background: #000;
+}
+
+article :is(button, input, ul):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.camp-strip > button {
+  position: absolute;
+  top: calc(var(--h) / 2 - 22px);
+}
+
+.camp-strip > .prev { left: calc(var(--pad) + 10px); }
+.camp-strip > .next { right: calc(var(--pad) + 10px); }
+.camp-strip > button[hidden] { display: none; }
+
+@media (hover: none) {
+  .camp-strip > button { display: none; }
+}
+
+/* the controls that sit over the bottom of an interactive slide */
+.camp-map,
+.camp-clip {
+  position: relative;
+}
+
+.camp-map {
+  height: var(--h);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.camp-map > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.camp-bar {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 12px 10px;
+}
+
+.camp-map .camp-bar {
+  background: linear-gradient(transparent, var(--land) 30%);
+  padding-top: 24px;
+}
+
+.camp-clip .camp-bar {
+  color: #fff;
+  background: linear-gradient(transparent, #000a);
+  padding-top: 24px;
+  border-radius: 0 0 6px 6px;
+}
+
+.camp-bar p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .889rem;
+}
+
+.camp-link {
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+article .camp-clip .camp-link:not(:hover, :focus-visible) {
+  color: #fff;
+  box-shadow: inset 0 -1px #fff;
+}
+
+
+.camp-map .land { fill: var(--land); }
+.camp-map .water { fill: var(--water); }
+.camp-map .wood { fill: var(--wood); }
+
+.camp-map .route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.camp-map .route.sea {
+  stroke-width: 3;
+  stroke-dasharray: 1 8;
+}
+
+.camp-map .tent { fill: currentColor; }
+
+.camp-map .stop {
+  fill: var(--land);
+  stroke: var(--accent);
+  stroke-width: 4;
+  cursor: pointer;
+}
+
+.camp-map .stop.on { fill: var(--accent); r: 14px; }
+
+.camp-map .dot {
+  fill: currentColor;
+  stroke: var(--land);
+  stroke-width: 4;
+}
+
+.camp-map .camp-profile {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.camp-profile path { fill: var(--accent); opacity: .35; }
+.camp-profile .night { stroke: currentColor; stroke-dasharray: 3 3; opacity: .6; }
+.camp-profile .cursor { stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+article input[type=range] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+  touch-action: none; /* dragging this shouldn't move the carousel */
+}
+
+article output {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.camp-credit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: .667rem;
+  line-height: 1;
+  opacity: .7;
+}
+
+article .camp-credit a:not(:hover, :focus-visible) {
+  color: inherit;
+  box-shadow: none;
+}
+
+.camp-stop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100px;
+  font-size: .833rem;
+  line-height: 1.2;
+}
+
+.camp-stop img {
+  flex: none;
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.camp-stop span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.camp-bar .nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* only while this is a draft */
+.camp-todo {
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+  color: inherit;
+  padding: .1em .35em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.camp-later {
+  box-sizing: border-box;
+  height: var(--h);
+  aspect-ratio: 3 / 4;
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .camp-year { grid-template-columns: repeat(4, 1fr); }
+}
