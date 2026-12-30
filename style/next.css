@@ -164,3 +164,27 @@ body > h1, header a { view-transition-name: site; }
 .qdraw-paint { height: 100%; background: #5557; border-radius: 6px; cursor: crosshair; }
 .qdraw-link { display: flex; height: 50%; padding: 5px; background: #fff; border-radius: 6px; }
 #cr-debug { position: fixed; z-index: 1; left: 0; bottom: 0; max-width: 40%; max-height: 100%; overflow: auto; background: var(--ink); color: var(--paper); }
+
+/* a map behind the whole page, see js/route-map.js */
+/* lvh, so that it stays put when a phone's address bar collapses */
+route-map .route-map-view { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .6s; }
+route-map.ready .route-map-view { opacity: 1; }
+/* the paper fades out from under the text */
+.route-map-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, color-mix(in srgb, var(--paper) 85%, transparent) 20rem, color-mix(in srgb, var(--paper) 65%, transparent) 40rem, color-mix(in srgb, var(--paper) 15%, transparent) 52rem, transparent 60rem);
+}
+article:has(route-map) { padding-bottom: 45vh; }
+article:has(route-map) > h2:not(#_) { margin-top: 35vh; }
+article:has(route-map) :is(p, li, h2, small), header:has(+ article route-map) { text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper); }
+article:has(route-map) a:hover { text-shadow: none; }
+route-map > small { position: fixed; right: 0; bottom: 0; padding: 0 .5rem; background: color-mix(in srgb, var(--paper) 80%, transparent); font-size: .667rem; line-height: 1rlh; }
+article route-map > small a:not(#_) { color: inherit; box-shadow: none; }
+.route-stats svg { display: block; width: 100%; height: 1rlh; fill: var(--accent); }
+.route-stats small { display: flex; gap: 1.5em; line-height: 1rlh; font-family: "IBM Plex Mono", monospace; }
+@media (max-width: 70em) {
+  .route-map-view::after { background: color-mix(in srgb, var(--paper) 65%, transparent); }
+  article:has(route-map) > h2:not(#_) { margin-top: 60vh; }
+}
