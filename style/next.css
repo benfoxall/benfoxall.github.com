@@ -101,6 +101,8 @@ blockquote { padding-left: 1.5em; font-style: italic; }
 blockquote p + p { margin-top: 1rlh; }
 article > hr { height: 1px; margin: 1rlh 0 -1px; border: 0; background: var(--accent); opacity: .4; }
 article :is(img, video, pose-tracker) { display: block; }
+/* the video only feeds pose-tracker's canvas; page styles beat its ::slotted rule, so hide it here too */
+article pose-tracker:defined > video { display: none; }
 article img:not(.no-border) { background: #fff; }
 
 pre, #demo2 { background: color-mix(in oklab, var(--accent) 8%, transparent); border-radius: 6px; }
