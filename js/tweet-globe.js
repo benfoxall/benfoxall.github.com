@@ -102,9 +102,9 @@ define(['tweet-globe-data', 'lib/sylvester', 'jquery.inview'],function(data,_s,$
 
 
 			// clear / setup the canvas
-			canvas.width = canvas.width;
-			context.translate(300,300);
-			context.strokeStyle = 'rgba(0,0,0,0.3);';
+      canvas.width = canvas.width;
+			context.translate(canvas.width/2, canvas.height/2);
+      context.strokeStyle = context.strokeStyle = getComputedStyle(canvas).color;
 			context.beginPath();
 
 			vectors.forEach(function(vector, i){
