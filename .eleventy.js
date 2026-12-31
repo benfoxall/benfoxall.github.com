@@ -2,6 +2,8 @@ import mdAttrs from 'markdown-it-attrs'
 import yaml from "js-yaml";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { evaluate } from "@mdx-js/mdx";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -22,6 +24,13 @@ export default function (eleventyConfig) {
     const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
     const d = parseDate(date);
     return `${months[d.getMonth()]} ${d.getFullYear()}`;
+  });
+
+  // "/style/next.css" -> "/style/next.css?v=1a2b3c4d", so that browsers don't
+  // hold on to an old copy when the file changes
+  eleventyConfig.addFilter("version", function (path) {
+    const hash = createHash("sha256").update(readFileSync(`.${path}`)).digest("hex");
+    return `${path}?v=${hash.slice(0, 8)}`;
   });
 
   // Add RSS plugin
