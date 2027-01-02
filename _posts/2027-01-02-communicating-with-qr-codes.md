@@ -1,0 +1,78 @@
+---
+layout: post.njk
+title: Communicating with QR Codes (and gamepads)
+description: A talk about getting data in and out of a browser without a network
+permalink: 2027/01/02/communicating-with-qr-codes/
+image: /img/social/gamepad-camera.jpg
+---
+
+<iframe style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0" src="https://www.youtube-nocookie.com/embed/jo4f02uHxZQ" title="Communicating with QR Codes - Ben Foxall, BSides Belfast" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+I gave a talk at [BSides Belfast][bsides] last September, about sending data with QR codes and some other ways to get it in and out of a browser.
+{:.lead}
+
+## QR codes
+
+I've written about [offline QR codes][offline] before, so here's the quick version. There are three ways to send data:
+
+- **One code** - put the data in a url. If a device has a display it can send data, even if it's offline.
+- **Lots of codes** - split a file into chunks and animate them. With [fountain codes][fountain] it doesn't matter if the scanner misses some.
+- **Codes in both directions** - point two screens and cameras at each other. This is slow (5 KB took 23 seconds in the talk), but it's enough to set up a WebRTC connection, which is much faster.
+
+## Permission dialogs
+
+Once you're running code in a browser, there are a lot of ways to get data that aren't the network: camera, microphone, Bluetooth, USB, serial, MIDI. You can even use them to reach other networks. In the talk I used Web Bluetooth to send a message over a [Meshtastic][meshtastic] radio mesh.
+
+Most of these ask you first, and they ask in different ways:
+
+![Chrome's prompts for camera, location, fonts, Bluetooth, USB, clipboard and files, next to a gamepad page with no prompt](/img/qr-gamepads/permissions.jpg)
+
+Camera, location, fonts and clipboard are a question about the site. For Bluetooth, USB and serial you have to pick a device too.
+
+Gamepads don't have a prompt at all. I guess you just want to play a game.
+
+## Pretending to be a gamepad
+
+The browser only knows something is a gamepad because the device says so. So the weekend before the talk, I wrote some firmware for a little camera board that makes it show up as a game controller.
+
+![Gamepad Camera page, with the stick positions at the top and a pixelated picture of me with my arms up below](/img/qr-gamepads/gamepad-camera.jpg)
+
+It sends a picture by moving the sticks:
+
+- The **left stick** is a position in the image
+- The **right stick and triggers** are the colours, four pixels at a time
+- The **buttons** are for syncing, like "this is a new frame"
+
+Each value has enough precision to hold a 16-bit colour, so the page can turn it back into a pixel:
+
+```js
+const pad = navigator.getGamepads()[0];
+
+// -1 to 1, back to 16 bits
+const v = Math.round((pad.axes[2] + 1) / 2 * 65535);
+
+const r = v >> 11;         // 5 bits
+const g = (v >> 5) & 63;   // 6 bits
+const b = v & 31;          // 5 bits
+```
+
+Pages can talk back too, because gamepads can rumble. The start button on the page sends a rumble, and the board takes that as the signal to start scanning.
+
+One gotcha: browsers don't tell a page about a gamepad until you've pressed a button or moved a stick. That doesn't help much here, because the board can press its own buttons.
+
+It's a terrible webcam, at around 0.05 frames per second. But that's a live picture from a device I plugged in, and the browser never asked me about it.
+
+## Links
+
+- [Gamepad Camera][gamepad] - the page from the talk (you'd need the board for it to do anything)
+- [Offline QR Codes][offline] - more about the QR code side, with demos
+- [QR-TX][qrtx] - chat, speed test and video call over QR codes
+- [qrss][qrss] - send files with animated QR codes
+
+[bsides]: https://bsidesbelfast.org
+[offline]: /2025/08/19/offline-qr-codes/
+[fountain]: https://divan.dev/posts/fountaincodes/
+[meshtastic]: https://meshtastic.org/
+[gamepad]: https://benjaminbenben.com/gamepad-webcam/
+[qrtx]: https://remotehack.space/QR-TX/
+[qrss]: https://qrss.netlify.app/
