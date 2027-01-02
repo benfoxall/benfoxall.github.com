@@ -26,6 +26,13 @@ export default function (eleventyConfig) {
     return `${months[d.getMonth()]} ${d.getFullYear()}`;
   });
 
+  // How far a post is between the newest (0) and the oldest (1), by date
+  eleventyConfig.addFilter("age", function (date, posts) {
+    const oldest = posts[0].date;
+    const newest = posts[posts.length - 1].date;
+    return Number(((newest - date) / (newest - oldest || 1)).toFixed(4));
+  });
+
   // "/style/next.css" -> "/style/next.css?v=1a2b3c4d", so that browsers don't
   // hold on to an old copy when the file changes
   eleventyConfig.addFilter("version", function (path) {

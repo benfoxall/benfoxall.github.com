@@ -41,7 +41,7 @@
   }
 </script>
 </head>
-<body{% for post in collections.posts | reverse %}{% if post.url == page.url %} style="--age: {{ (100 * loop.index0 / (loop.length - 1)) | round(1) }}%"{% endif %}{% endfor %}>
+<body{% for post in collections.posts %}{% if post.url == page.url %} style="--age: {{ post.date | age(collections.posts) }}"{% endif %}{% endfor %}>
 	{{ content | safe }}
 
 	{% if 'data-cr=' in content %}

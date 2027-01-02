@@ -5,16 +5,27 @@ html {
   line-height: calc(28em / 18);
   --paper: light-dark(#fff, #2c2c2c);
   --ink: light-dark(#1c1c1c, #d4d4d4);
-  --new: light-dark(#c2005a, #ff7db6);
-  --old: light-dark(#006e66, #4deedd);
   --marker: cubic-bezier(.3, .6, .2, 1);
   background: var(--paper);
   color: var(--ink);
 }
 
-/* --age is set in the templates: 0% is the newest post, 100% the oldest */
+/* Titles are coloured by date with Turbo, Google's fix for the Jet colormap:
+   blue for the oldest post, through green, to red for the newest.
+   https://research.google/blog/turbo-an-improved-rainbow-colormap-for-visualization/
+   --age is set in the templates: 0 is the newest post, 1 the oldest */
 body, .posts li {
-  --accent: color-mix(in oklch decreasing hue, var(--new), var(--old) var(--age, 0%));
+  /* stop short of both ends, where Turbo gets murky */
+  --t: calc(.93 - .86 * var(--age, 0));
+  /* the polynomial approximation of Turbo, one channel per line */
+  --turbo: color(srgb
+    calc(0.13572138 + var(--t) * (4.6153926 + var(--t) * (-42.66032258 + var(--t) * (132.13108234 + var(--t) * (-152.94239396 + var(--t) * 59.28637943)))))
+    calc(0.09140261 + var(--t) * (2.19418839 + var(--t) * (4.84296658 + var(--t) * (-14.18503333 + var(--t) * (4.27729857 + var(--t) * 2.82956604)))))
+    calc(0.1066733 + var(--t) * (12.64194608 + var(--t) * (-60.58204836 + var(--t) * (110.36276771 + var(--t) * (-89.90310912 + var(--t) * 27.34824973))))));
+  /* keep the hue, but hold the lightness where it's readable on the paper */
+  --accent: light-dark(
+    oklch(from var(--turbo) min(l, .53) c h),
+    oklch(from var(--turbo) max(l, .76) c h));
 }
 
 body { margin: 0; padding: 1.25rem; }
