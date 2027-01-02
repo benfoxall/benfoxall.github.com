@@ -59,7 +59,6 @@ body > h1, header a { font-size: 1.2rem; letter-spacing: -.03em; }
 .posts li {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   column-gap: 1rem;
@@ -67,6 +66,9 @@ body > h1, header a { font-size: 1.2rem; letter-spacing: -.03em; }
   color: var(--accent);
 }
 .posts a { margin: 0 -.2em; padding: 0 .2em; font-size: 1.2rem; letter-spacing: -.03em; }
+/* long titles are cut short to stay on one line; the post's page has all of it */
+.posts a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.posts time { flex: none; }
 .posts a::after { content: ""; position: absolute; inset: 0; }
 
 /* social icons are ink coloured, with their own colours on hover */
