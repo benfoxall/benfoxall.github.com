@@ -25,7 +25,7 @@ A new thing I was looking into before this talk was using other inputs into a br
 
 ## Pretending to be a gamepad
 
-The one I had a lot of fun with was the Gamepad API. The browser only knows something is a gamepad because the device says so, so the weekend before the talk, I wrote some firmware for a little camera board that makes it show up as a game controller.
+The one I had a lot of fun with was the Gamepad API. The browser only knows something is a gamepad because the device says so, so the weekend before the talk, I wrote some firmware for a [little camera board][openmv] that makes it show up as a game controller.
 
 ![Gamepad Camera page, with the stick positions at the top and a pixelated picture of me with my arms up below](/img/qr-gamepads/gamepad-camera.jpg)
 
@@ -77,6 +77,7 @@ One gotcha: browsers don't tell a page about a gamepad until you've pressed a bu
 [offline]: /2025/08/19/offline-qr-codes/
 [fountain]: https://divan.dev/posts/fountaincodes/
 [meshtastic]: https://meshtastic.org/
+[openmv]: https://openmv.io/products/openmv-ae3
 [gamepad]: https://benjaminbenben.com/gamepad-webcam/
 [qrtx]: https://remotehack.space/QR-TX/
 [qrss]: https://qrss.netlify.app/
