@@ -19,23 +19,13 @@ This talk covered [offline QR codes][offline]. I talked about three different wa
 - **Lots of codes** - split a file into chunks and animate them. With [fountain codes][fountain] it doesn't matter if the scanner misses some.
 - **Codes in both directions** - point two screens and cameras at each other. This is slow (5 KB took 23 seconds in the talk), but it's enough to set up a WebRTC connection, which is much faster.
 
-## Permission dialogs
+## Other inputs
 
-A new thing I was looking into before this talk was using other inputs into a browser to send information. There are a lot of them: camera, microphone, Bluetooth, USB, serial, MIDI. You can even use them to reach other networks. In the talk I used Web Bluetooth to send a message over a [Meshtastic][meshtastic] radio mesh.
-
-The one I had a lot of fun with was the Gamepad API, because of how it handles permissions.
-
-Most inputs ask you first, and they ask in different ways:
-
-![Chrome's prompts for camera, location, fonts, Bluetooth, USB, clipboard and files, next to a gamepad page with no prompt](/img/qr-gamepads/permissions.jpg)
-
-Camera, location, fonts and clipboard are a question about the site. For Bluetooth, USB and serial you have to pick a device too.
-
-Gamepads don't have a prompt at all. I guess you just want to play a game.
+A new thing I was looking into before this talk was using other inputs into a browser to send information. There are a lot of them: camera, microphone, Bluetooth, USB, serial, MIDI, gamepads. You can even use them to reach other networks. In the talk I used Web Bluetooth to send a message over a [Meshtastic][meshtastic] radio mesh.
 
 ## Pretending to be a gamepad
 
-The browser only knows something is a gamepad because the device says so. So the weekend before the talk, I wrote some firmware for a little camera board that makes it show up as a game controller.
+The one I had a lot of fun with was the Gamepad API. The browser only knows something is a gamepad because the device says so, so the weekend before the talk, I wrote some firmware for a little camera board that makes it show up as a game controller.
 
 ![Gamepad Camera page, with the stick positions at the top and a pixelated picture of me with my arms up below](/img/qr-gamepads/gamepad-camera.jpg)
 
@@ -60,9 +50,19 @@ const b = v & 31;          // 5 bits
 
 Pages can talk back too, because gamepads can rumble. The start button on the page sends a rumble, and the board takes that as the signal to start scanning.
 
-One gotcha: browsers don't tell a page about a gamepad until you've pressed a button or moved a stick. That doesn't help much here, because the board can press its own buttons.
+It's a terrible webcam, at around 0.05 frames per second, but it does work.
 
-It's a terrible webcam, at around 0.05 frames per second. But that's a live picture from a device I plugged in, and the browser never asked me about it.
+## Permission dialogs
+
+The interesting thing about the Gamepad API is that you don't need a permission dialog. Most other inputs ask you first, and they ask in different ways:
+
+![Chrome's prompts for camera, location, fonts, Bluetooth, USB, clipboard and files, next to a gamepad page with no prompt](/img/qr-gamepads/permissions.jpg)
+
+Camera, location, fonts and clipboard are a question about the site. For Bluetooth, USB and serial you have to pick a device too.
+
+Gamepads don't have a prompt at all. I guess you just want to play a game. But it means that page was getting a live picture from a device I'd plugged in, and the browser never asked me about it.
+
+One gotcha: browsers don't tell a page about a gamepad until you've pressed a button or moved a stick. That doesn't help much here, because the board can press its own buttons.
 
 ## Links
 
