@@ -13,7 +13,7 @@ I gave a talk at [BSides Belfast][bsides] about sending data with QR codes and s
 
 ## QR codes
 
-I've written about [offline QR codes][offline] before, so here's the quick version. There are three ways to send data:
+This talk covered [offline QR codes][offline]. I talked about three different ways to send data between devices:
 
 - **One code** - put the data in a url. If a device has a display it can send data, even if it's offline.
 - **Lots of codes** - split a file into chunks and animate them. With [fountain codes][fountain] it doesn't matter if the scanner misses some.
@@ -21,9 +21,11 @@ I've written about [offline QR codes][offline] before, so here's the quick versi
 
 ## Permission dialogs
 
-Once you're running code in a browser, there are a lot of ways to get data that aren't the network: camera, microphone, Bluetooth, USB, serial, MIDI. You can even use them to reach other networks. In the talk I used Web Bluetooth to send a message over a [Meshtastic][meshtastic] radio mesh.
+A new thing I was looking into before this talk was using other inputs into a browser to send information. There are a lot of them: camera, microphone, Bluetooth, USB, serial, MIDI. You can even use them to reach other networks. In the talk I used Web Bluetooth to send a message over a [Meshtastic][meshtastic] radio mesh.
 
-Most of these ask you first, and they ask in different ways:
+The one I had a lot of fun with was the Gamepad API, because of how it handles permissions.
+
+Most inputs ask you first, and they ask in different ways:
 
 ![Chrome's prompts for camera, location, fonts, Bluetooth, USB, clipboard and files, next to a gamepad page with no prompt](/img/qr-gamepads/permissions.jpg)
 
