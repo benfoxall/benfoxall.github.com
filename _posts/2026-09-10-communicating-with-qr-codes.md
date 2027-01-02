@@ -54,7 +54,9 @@ It's a terrible webcam, at around 0.05 frames per second, but it does work.
 
 ## Permission dialogs
 
-The interesting thing about the Gamepad API is that you don't need a permission dialog. Most other inputs ask you first, and they ask in different ways:
+The interesting thing is that using the Gamepad API lets you avoid the browser's permission dialog. If I'd connected to the same board with something like WebUSB, I'd have been asked to pick the device and approve it first.
+
+Most other inputs have a prompt like this, though they ask in different ways:
 
 ![Chrome's prompts for camera, location, fonts, Bluetooth, USB, clipboard and files, next to a gamepad page with no prompt](/img/qr-gamepads/permissions.jpg)
 
