@@ -5,16 +5,27 @@ html {
   line-height: calc(28em / 18);
   --paper: light-dark(#fff, #2c2c2c);
   --ink: light-dark(#1c1c1c, #d4d4d4);
-  --new: light-dark(#c2005a, #ff7db6);
-  --old: light-dark(#006e66, #4deedd);
   --marker: cubic-bezier(.3, .6, .2, 1);
   background: var(--paper);
   color: var(--ink);
 }
 
-/* --age is set in the templates: 0% is the newest post, 100% the oldest */
+/* Titles are coloured by date with Plasma, one of matplotlib's colormaps:
+   purple for the oldest post, through pink, to gold for the newest.
+   https://bids.github.io/colormap/
+   --age is set in the templates: 0 is the newest post, 1 the oldest */
 body, .posts li {
-  --accent: color-mix(in oklch decreasing hue, var(--new), var(--old) var(--age, 0%));
+  /* stop a little short of both ends */
+  --t: calc(.93 - .86 * var(--age, 0));
+  /* a polynomial fitted to Plasma, one channel per line */
+  --plasma: color(srgb
+    calc(0.064 + var(--t) * (2.086 + var(--t) * (-1.763 + var(--t) * (1.516 + var(--t) * -0.963))))
+    calc(0.058 + var(--t) * (-1.09 + var(--t) * (5.087 + var(--t) * (-5.151 + var(--t) * 2.075))))
+    calc(0.518 + var(--t) * (1.488 + var(--t) * (-4.633 + var(--t) * (3.249 + var(--t) * -0.483)))));
+  /* keep the hue, but hold the lightness where it's readable on the paper */
+  --accent: light-dark(
+    oklch(from var(--plasma) min(l, .53) c h),
+    oklch(from var(--plasma) max(l, .76) c h));
 }
 
 body { margin: 0; padding: 1.25rem; }
