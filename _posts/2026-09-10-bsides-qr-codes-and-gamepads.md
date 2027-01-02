@@ -2,7 +2,7 @@
 layout: post.njk
 title: "BSides: QR codes and gamepads"
 description: A talk about getting data in and out of a browser without a network
-permalink: 2026/09/10/communicating-with-qr-codes/
+permalink: 2026/09/10/bsides-qr-codes-and-gamepads/
 image: /img/social/gamepad-camera.jpg
 ---
 
