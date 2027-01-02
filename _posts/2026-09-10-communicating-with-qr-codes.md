@@ -64,8 +64,6 @@ Camera, location, fonts and clipboard are a question about the site. For Bluetoo
 
 Gamepads don't have a prompt at all. I guess you just want to play a game. But it means that page was getting a live picture from a device I'd plugged in, and the browser never asked me about it.
 
-One gotcha: browsers don't tell a page about a gamepad until you've pressed a button or moved a stick. That doesn't help much here, because the board can press its own buttons.
-
 ## Links
 
 - [Gamepad Camera][gamepad] - the page from the talk (you'd need the board for it to do anything)
