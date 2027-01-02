@@ -10,22 +10,22 @@ html {
   color: var(--ink);
 }
 
-/* Titles are coloured by date with Turbo, Google's fix for the Jet colormap:
-   blue for the oldest post, through green, to red for the newest.
-   https://research.google/blog/turbo-an-improved-rainbow-colormap-for-visualization/
+/* Titles are coloured by date with Plasma, one of matplotlib's colormaps:
+   purple for the oldest post, through pink, to gold for the newest.
+   https://bids.github.io/colormap/
    --age is set in the templates: 0 is the newest post, 1 the oldest */
 body, .posts li {
-  /* stop short of both ends, where Turbo gets murky */
+  /* stop a little short of both ends */
   --t: calc(.93 - .86 * var(--age, 0));
-  /* the polynomial approximation of Turbo, one channel per line */
-  --turbo: color(srgb
-    calc(0.13572138 + var(--t) * (4.6153926 + var(--t) * (-42.66032258 + var(--t) * (132.13108234 + var(--t) * (-152.94239396 + var(--t) * 59.28637943)))))
-    calc(0.09140261 + var(--t) * (2.19418839 + var(--t) * (4.84296658 + var(--t) * (-14.18503333 + var(--t) * (4.27729857 + var(--t) * 2.82956604)))))
-    calc(0.1066733 + var(--t) * (12.64194608 + var(--t) * (-60.58204836 + var(--t) * (110.36276771 + var(--t) * (-89.90310912 + var(--t) * 27.34824973))))));
+  /* a polynomial fitted to Plasma, one channel per line */
+  --plasma: color(srgb
+    calc(0.064 + var(--t) * (2.086 + var(--t) * (-1.763 + var(--t) * (1.516 + var(--t) * -0.963))))
+    calc(0.058 + var(--t) * (-1.09 + var(--t) * (5.087 + var(--t) * (-5.151 + var(--t) * 2.075))))
+    calc(0.518 + var(--t) * (1.488 + var(--t) * (-4.633 + var(--t) * (3.249 + var(--t) * -0.483)))));
   /* keep the hue, but hold the lightness where it's readable on the paper */
   --accent: light-dark(
-    oklch(from var(--turbo) min(l, .53) c h),
-    oklch(from var(--turbo) max(l, .76) c h));
+    oklch(from var(--plasma) min(l, .53) c h),
+    oklch(from var(--plasma) max(l, .76) c h));
 }
 
 body { margin: 0; padding: 1.25rem; }
