@@ -2,13 +2,13 @@
 layout: post.njk
 title: Communicating with QR Codes (and gamepads)
 description: A talk about getting data in and out of a browser without a network
-permalink: 2027/01/02/communicating-with-qr-codes/
+permalink: 2026/09/10/communicating-with-qr-codes/
 image: /img/social/gamepad-camera.jpg
 ---
 
 <iframe style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0" src="https://www.youtube-nocookie.com/embed/jo4f02uHxZQ" title="Communicating with QR Codes - Ben Foxall, BSides Belfast" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
-I gave a talk at [BSides Belfast][bsides] last September, about sending data with QR codes and some other ways to get it in and out of a browser.
+I gave a talk at [BSides Belfast][bsides] about sending data with QR codes and some other ways to get it in and out of a browser.
 {:.lead}
 
 ## QR codes
