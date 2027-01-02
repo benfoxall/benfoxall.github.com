@@ -13,8 +13,9 @@ html {
 /* Titles are coloured by date with Plasma, one of matplotlib's colormaps:
    purple for the oldest post, through pink, to gold for the newest.
    https://bids.github.io/colormap/
-   --age is set in the templates: 0 is the newest post, 1 the oldest */
-body, .posts li {
+   --age is set in the templates: 0 is the newest post, 1 the oldest.
+   Code uses it too, with a fixed --t for each kind of token */
+body, .posts li, .token {
   /* stop a little short of both ends */
   --t: calc(.93 - .86 * var(--age, 0));
   /* a polynomial fitted to Plasma, one channel per line */
@@ -123,7 +124,12 @@ article > pre { width: fit-content; min-width: min(100%, 38rem); max-width: 100%
 pre { padding: .5rlh 1rem; overflow-x: auto; tab-size: 2; }
 pre code { display: block; line-height: 1rlh; }
 .token.comment, .bumf { opacity: .7; }
-.token:is(.string, .attr-value) { color: var(--accent); }
+/* the markup comes from Prism at build time, so pages don't load anything for it */
+.token:is(.keyword, .tag, .builtin) { --t: .12; color: var(--accent); }
+.token:is(.function, .class-name, .attr-name) { --t: .45; color: var(--accent); }
+.token:is(.string, .attr-value, .regex) { --t: .7; color: var(--accent); }
+.token:is(.number, .boolean, .constant) { --t: .88; color: var(--accent); }
+.token.interpolation { color: var(--ink); }
 
 @media (min-width: 48em) {
   body { padding: 3.556rem; }
